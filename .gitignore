@@ -1,0 +1,23 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/llm-shadow-router
+/bin/
+
+# Test & coverage artifacts
+*.test
+*.out
+coverage.html
+
+# Local configs / secrets
+.env
+*.local.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

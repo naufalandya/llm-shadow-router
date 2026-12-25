@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-12-25T20:00:20.7185668Z",
+  "total_requests": 300,
+  "total_dropped_shadow": 0,
+  "global_proxy_overhead": {
+    "count": 300,
+    "p50_us": 0,
+    "p95_us": 522.05,
+    "p99_us": 729,
+    "mean_us": 52.71666666666667
+  },
+  "total_projected_monthly_savings_usd": 9778.488005050505,
+  "routes": [
+    {
+      "route": "/summarize",
+      "primary_model": "gpt-4o",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "total_requests": 100,
+      "sampled_requests": 100,
+      "evaluated_requests": 100,
+      "dropped_shadow_requests": 0,
+      "shadow_error_count": 0,
+      "shadow_error_rate": 0,
+      "primary_latency": {
+        "count": 100,
+        "p50_ms": 27.609,
+        "p95_ms": 32.36495,
+        "p99_ms": 32.9295,
+        "mean_ms": 27.49297
+      },
+      "shadow_latency": {
+        "count": 100,
+        "p50_ms": 11.231,
+        "p95_ms": 12.75545,
+        "p99_ms": 12.94821,
+        "mean_ms": 10.9278
+      },
+      "proxy_overhead": {
+        "count": 100,
+        "p50_us": 0,
+        "p95_us": 529.15,
+        "p99_us": 712.5800000000003,
+        "mean_us": 68.34
+      },
+      "schema_checked_requests": 0,
+      "primary_schema_pass_rate": 1,
+      "shadow_schema_pass_rate": 1,
+      "schema_regression_rate": 0,
+      "avg_semantic_agreement": 0.9689201053147304,
+      "avg_length_ratio": 0.9833333333333328,
+      "avg_key_parity": -1,
+      "refusal_mismatch_rate": 0,
+      "observed_primary_cost_usd": 0.2559375000000001,
+      "observed_shadow_cost_usd": 0.02485858585858586,
+      "monthly_request_volume": 2500000,
+      "projected_monthly_primary_usd": 6398.437500000002,
+      "projected_monthly_shadow_usd": 621.4646464646465,
+      "projected_monthly_savings_usd": 5776.972853535355,
+      "savings_percent": 90.28724362057694,
+      "recommendation": "MIGRATE",
+      "rationale": "Passes all gates (schema regression 0.00% \u003c= 1.0%, agreement 0.969 \u003e= 0.85, refusal drift 0.00% \u003c= 1.0%)."
+    },
+    {
+      "route": "/classify",
+      "primary_model": "gpt-4o",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "total_requests": 100,
+      "sampled_requests": 100,
+      "evaluated_requests": 100,
+      "dropped_shadow_requests": 0,
+      "shadow_error_count": 0,
+      "shadow_error_rate": 0,
+      "primary_latency": {
+        "count": 100,
+        "p50_ms": 20.438,
+        "p95_ms": 23.76125,
+        "p99_ms": 23.970720000000007,
+        "mean_ms": 20.507900000000003
+      },
+      "shadow_latency": {
+        "count": 100,
+        "p50_ms": 9.4245,
+        "p95_ms": 11.6035,
+        "p99_ms": 12.08913,
+        "mean_ms": 9.453700000000001
+      },
+      "proxy_overhead": {
+        "count": 100,
+        "p50_us": 0,
+        "p95_us": 509.49999999999994,
+        "p99_us": 729,
+        "mean_us": 36.84
+      },
+      "schema_checked_requests": 100,
+      "primary_schema_pass_rate": 1,
+      "shadow_schema_pass_rate": 1,
+      "schema_regression_rate": 0,
+      "avg_semantic_agreement": 1,
+      "avg_length_ratio": 1,
+      "avg_key_parity": 1,
+      "refusal_mismatch_rate": 0,
+      "observed_primary_cost_usd": 0.11324999999999993,
+      "observed_shadow_cost_usd": 0.0132121212121212,
+      "monthly_request_volume": 4000000,
+      "projected_monthly_primary_usd": 4529.999999999997,
+      "projected_monthly_shadow_usd": 528.484848484848,
+      "projected_monthly_savings_usd": 4001.5151515151492,
+      "savings_percent": 88.33366780386648,
+      "recommendation": "MIGRATE",
+      "rationale": "Passes all gates (schema regression 0.00% \u003c= 1.0%, agreement 1.000 \u003e= 0.85, refusal drift 0.00% \u003c= 1.0%)."
+    },
+    {
+      "route": "/extract-invoice",
+      "primary_model": "gpt-4o",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "total_requests": 100,
+      "sampled_requests": 100,
+      "evaluated_requests": 100,
+      "dropped_shadow_requests": 0,
+      "shadow_error_count": 0,
+      "shadow_error_rate": 0,
+      "primary_latency": {
+        "count": 100,
+        "p50_ms": 33.152,
+        "p95_ms": 37.645100000000006,
+        "p99_ms": 38.335260000000005,
+        "mean_ms": 33.076010000000004
+      },
+      "shadow_latency": {
+        "count": 100,
+        "p50_ms": 14.238,
+        "p95_ms": 17.35995,
+        "p99_ms": 17.74755,
+        "mean_ms": 14.364780000000001
+      },
+      "proxy_overhead": {
+        "count": 100,
+        "p50_us": 0,
+        "p95_us": 517.1,
+        "p99_us": 667.4300000000018,
+        "mean_us": 52.97
+      },
+      "schema_checked_requests": 100,
+      "primary_schema_pass_rate": 1,
+      "shadow_schema_pass_rate": 0.8,
+      "schema_regression_rate": 0.2,
+      "avg_semantic_agreement": 0.9517087581044841,
+      "avg_length_ratio": 0.9891428571428574,
+      "avg_key_parity": 0.9133333333333333,
+      "refusal_mismatch_rate": 0.04,
+      "observed_primary_cost_usd": 0.2679999999999996,
+      "observed_shadow_cost_usd": 0.030383838383838454,
+      "monthly_request_volume": 1200000,
+      "projected_monthly_primary_usd": 3215.9999999999955,
+      "projected_monthly_shadow_usd": 364.6060606060614,
+      "projected_monthly_savings_usd": 2851.393939393934,
+      "savings_percent": 88.66274687170205,
+      "recommendation": "HOLD",
+      "rationale": "Blocked: schema regression 20.0% exceeds 3.0% gate; refusal drift 4.0% exceeds 2.0% gate."
+    }
+  ]
+}

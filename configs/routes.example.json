@@ -1,0 +1,118 @@
+{
+  "listen_addr": ":8080",
+  "worker_count": 16,
+  "queue_size": 1024,
+  "primary_timeout_ms": 30000,
+  "default_route": "/summarize",
+  "routes": [
+    {
+      "name": "/summarize",
+      "primary_url": "https://api.openai.com/v1/chat/completions",
+      "primary_model": "gpt-4o",
+      "primary_pricing": {
+        "model_name": "gpt-4o",
+        "input_cost_per_1m": 2.50,
+        "output_cost_per_1m": 10.00
+      },
+      "shadow_url": "http://localhost:8000/v1/chat/completions",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "shadow_pricing": {
+        "model_name": "llama-3.1-8b-instruct-fp8",
+        "self_hosted_gpu_hourly_usd": 3.20,
+        "estimated_tokens_per_sec": 2200
+      },
+      "sample_rate": 0.25,
+      "shadow_timeout_ms": 2500,
+      "monthly_request_volume": 2500000
+    },
+    {
+      "name": "/classify",
+      "primary_url": "https://api.openai.com/v1/chat/completions",
+      "primary_model": "gpt-4o",
+      "primary_pricing": {
+        "model_name": "gpt-4o",
+        "input_cost_per_1m": 2.50,
+        "output_cost_per_1m": 10.00
+      },
+      "shadow_url": "http://localhost:8000/v1/chat/completions",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "shadow_pricing": {
+        "model_name": "llama-3.1-8b-instruct-fp8",
+        "self_hosted_gpu_hourly_usd": 3.20,
+        "estimated_tokens_per_sec": 2200
+      },
+      "sample_rate": 0.50,
+      "shadow_timeout_ms": 1500,
+      "monthly_request_volume": 4000000,
+      "schema": {
+        "enforce_json": true,
+        "fields": {
+          "category": {
+            "type": "string",
+            "required": true,
+            "enum": ["billing", "technical", "security", "account"]
+          },
+          "priority": {
+            "type": "string",
+            "required": true,
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "needs_human": {
+            "type": "boolean",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "/extract-invoice",
+      "primary_url": "https://api.openai.com/v1/chat/completions",
+      "primary_model": "gpt-4o",
+      "primary_pricing": {
+        "model_name": "gpt-4o",
+        "input_cost_per_1m": 2.50,
+        "output_cost_per_1m": 10.00
+      },
+      "shadow_url": "http://localhost:8000/v1/chat/completions",
+      "shadow_model": "llama-3.1-8b-instruct-fp8",
+      "shadow_pricing": {
+        "model_name": "llama-3.1-8b-instruct-fp8",
+        "self_hosted_gpu_hourly_usd": 3.20,
+        "estimated_tokens_per_sec": 2200
+      },
+      "sample_rate": 1.0,
+      "shadow_timeout_ms": 3000,
+      "monthly_request_volume": 1200000,
+      "schema": {
+        "enforce_json": true,
+        "fields": {
+          "invoice_id": {
+            "type": "string",
+            "required": true
+          },
+          "vendor": {
+            "type": "string",
+            "required": true
+          },
+          "currency": {
+            "type": "string",
+            "required": true,
+            "enum": ["USD", "EUR", "GBP", "SGD", "IDR"]
+          },
+          "total_amount": {
+            "type": "number",
+            "required": true
+          },
+          "line_item_count": {
+            "type": "integer",
+            "required": true
+          },
+          "tax_exempt": {
+            "type": "boolean",
+            "required": true
+          }
+        }
+      }
+    }
+  ]
+}
